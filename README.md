@@ -1,6 +1,7 @@
-# Millo Rest - 3D Restaurant Experience
+# .Tea Party - 3D Restaurant Experience
 
-Millo Rest is an immersive 3D web experience built with A-Frame. It features a realistic restaurant environment with branded items, interactive furniture, and ambient audio.
+.Tea Party is an immersive 3D web experience built with A-Frame.
+ It features a realistic restaurant environment with branded items, interactive furniture, and ambient audio.
 
 ## Features
 
