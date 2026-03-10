@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millo Rest - 3D Scene</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script>
+        // Custom component to handle sound activation on user interaction
+        AFRAME.registerComponent('sound-on-click', {
+            init: function () {
+                this.el.addEventListener('click', () => {
+                    const sounds = document.querySelectorAll('a-sound');
+                    sounds.forEach(sound => {
+                        if (sound.components.sound) {
+                            sound.components.sound.playSound();
+                        }
+                    });
+                }, { once: true });
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <a-scene sound-on-click>
+        <!-- Assets Management -->
+        <a-assets>
+            <img id="tableTexture" src="images/table-texture.png">
+            <img id="chairTexture" src="images/chair-tecture.jpg">
+            <img id="chairSeatTexture" src="images/chair seat.jpg">
+            <img id="miloLogo" src="images/milo logo.png">
+            <img id="milkLogo" src="images/milk.jpg">
+            <img id="waterLogo" src="images/water.png">
+            <img id="cupTexture" src="images/cup-pattern.png">
+            <img id="coffeeTexture" src="images/coffe liquid.png">
+            <img id="groundTexture" src="images/ground.png">
+            <img id="skyTexture" src="images/sky.jpg">
+            <!-- Audio Assets -->
+            <audio id="birdsAudio" src="sounds/bird-sound.mp3" preload="auto"></audio>
+            <audio id="pianoAudio" src="sounds/smooth-piano.mp3" preload="auto"></audio>
+        </a-assets>
+
+        <!-- Environment -->
+        <a-sky src="#skyTexture" rotation="0 -90 0"></a-sky>
+
+        <!-- Realistic Ground -->
+        <a-plane position="0 0 0" rotation="-90 0 0" width="100" height="100" src="#groundTexture"
+            repeat="20 20" material="roughness: 0.8; metalness: 0.2" shadow="receive: true"></a-plane>
+
+        <!-- Camera & Lighting -->
+        <a-entity id="rig" position="0 0 4">
+            <a-camera id="camera" wasd-controls="acceleration: 20" look-controls></a-camera>
+        </a-entity>
+
+        <a-entity light="type: ambient; color: #BBB; intensity: 0.7"></a-entity>
+        <a-entity light="type: directional; color: #FFF; intensity: 0.6; castShadow: true"
+            position="-0.5 1 1"></a-entity>
+
+        <!-- Background Sound Entities -->
+        <a-sound src="src: #birdsAudio" autoplay="true" loop="true" volume="0.5"></a-sound>
+        <a-sound src="src: #pianoAudio" autoplay="true" loop="true" volume="0.1"></a-sound>
+
+        <!-- Table -->
+        <a-entity shadow="cast: true; receive: true">
+            <!-- Table Top -->
+            <a-box position="0 0.75 0" width="2" height="0.1" depth="2" src="#tableTexture" color="#8B4513"></a-box>
+            <!-- Table Legs -->
+            <a-box position="-0.9 0.375 -0.9" width="0.1" height="0.75" depth="0.1" color="#4A2711"></a-box>
+            <a-box position="0.9 0.375 -0.9" width="0.1" height="0.75" depth="0.1" color="#4A2711"></a-box>
+            <a-box position="-0.9 0.375 0.9" width="0.1" height="0.75" depth="0.1" color="#4A2711"></a-box>
+            <a-box position="0.9 0.375 0.9" width="0.1" height="0.75" depth="0.1" color="#4A2711"></a-box>
+        </a-entity>
+
+        <!-- Chair 1 (Front) -->
+        <a-entity position="0 0 1.2" rotation="0 0 0" shadow="cast: true">
+            <!-- Seat (Cushioned Office Style) -->
+            <a-entity position="0 0.45 0">
+                <!-- Main Cushion -->
+                <a-cylinder radius="0.32" height="0.08" src="#chairSeatTexture" material="roughness: 0.8" shadow="cast: true"></a-cylinder>
+                <!-- Base part of the seat -->
+                <a-box position="0 -0.04 0" width="0.6" height="0.04" depth="0.6" src="#chairTexture" color="#A0522D"></a-box>
+            </a-entity>
+            <!-- Backrest -->
+            <a-box position="0 0.95 0.275" width="0.6" height="1" depth="0.05" src="#chairTexture"
+                color="#A0522D"></a-box>
+            <!-- Legs -->
+            <a-box position="-0.275 0.225 -0.275" width="0.05" height="0.45" depth="0.05" color="#5D2E17"></a-box>
+            <a-box position="0.275 0.225 -0.275" width="0.05" height="0.45" depth="0.05" color="#5D2E17"></a-box>
+            <a-box position="-0.275 0.225 0.275" width="0.05" height="0.45" depth="0.05" color="#5D2E17"></a-box>
+            <a-box position="0.275 0.225 0.275" width="0.05" height="0.45" depth="0.05" color="#5D2E17"></a-box>
+        </a-entity>
+
+        <!-- Chair 2 (Back) -->
+        <a-entity position="0 0 -1.2" rotation="0 180 0" shadow="cast: true">
+            <!-- Seat (Cushioned Office Style) -->
+            <a-entity position="0 0.45 0">
+                <!-- Main Cushion -->
+                <a-cylinder radius="0.32" height="0.08" src="#chairSeatTexture" material="roughness: 0.8" shadow="cast: true"></a-cylinder>
+                <!-- Base part of the seat -->
+                <a-box position="0 -0.04 0" width="0.6" height="0.04" depth="0.6" src="#chairTexture" color="#A0522D"></a-box>
+            </a-entity>
+            <!-- Backrest -->
+            <a-box position="0 0.95 0.275" width="0.6" height="1" depth="0.05" src="#chairTexture"
+                color="#A0522D"></a-box>
+            <!-- Legs -->
+            <a-box position="-0.275 0.225 -0.275" width="0.05" height="0.45" depth="0.05" color="#5D2E17"></a-box>
+            <a-box position="0.275 0.225 -0.275" width="0.05" height="0.45" depth="0.05" color="#5D2E17"></a-box>
+            <a-box position="-0.275 0.225 0.275" width="0.05" height="0.45" depth="0.05" color="#5D2E17"></a-box>
+            <a-box position="0.275 0.225 0.275" width="0.05" height="0.45" depth="0.05" color="#5D2E17"></a-box>
+        </a-entity>
+
+        <!-- Items on Table -->
+        <!-- Milo Tin with Realistic Wrapper -->
+        <a-entity position="-0.4 0.93 0.3" shadow="cast: true">
+            <!-- The tin body with logo wrapped around -->
+            <a-cylinder radius="0.1" height="0.25" src="#miloLogo" material="color: #006400; metalness: 0.7; roughness: 0.3; side: double"></a-cylinder>
+            <!-- Top rim of the tin -->
+            <a-torus radius="0.1" radius-tubular="0.005" rotation="90 0 0" position="0 0.125 0" color="#C0C0C0" material="metalness: 1; roughness: 0.1"></a-torus>
+            <!-- Label texture often needs to be repeated or adjusted if it's a small logo, 
+                 but standard A-frame cylinder wraps one full turn by default. -->
+        </a-entity>
+
+        <!-- Milk Tin with Logo -->
+        <a-entity position="0.4 0.93 0.3" shadow="cast: true">
+            <a-cylinder radius="0.1" height="0.25" src="#milkLogo" material="metalness: 0.7; roughness: 0.3; side: double"></a-cylinder> <!-- Wrapped Logo -->
+            <a-torus radius="0.1" radius-tubular="0.005" rotation="90 0 0" position="0 0.125 0" color="#C0C0C0" material="metalness: 1; roughness: 0.1"></a-torus>
+        </a-entity>
+
+        <!-- Realistic Cup 1 -->
+        <a-entity position="-0.3 0.88 0.7" shadow="cast: true">
+            <!-- Main Body (Outer): open-ended so the top is open and coffee is visible -->
+            <a-cylinder radius="0.08" height="0.15" src="#cupTexture" color="#F5F5DC"
+                material="roughness: 0.2; metalness: 0.05" open-ended="true"></a-cylinder>
+            <!-- Cup Base (Bottom cap) -->
+            <a-cylinder radius="0.08" height="0.005" position="0 -0.075 0" color="#F5F5DC"></a-cylinder>
+            <!-- Interior White Walls -->
+            <a-cylinder radius="0.074" height="0.14" position="0 0.005 0" color="#FAFAFA"
+                open-ended="true"></a-cylinder>
+            <!-- Coffee Liquid Surface - visible disc near the rim -->
+            <a-cylinder radius="0.072" height="0.004" position="0 0.06 0" src="#coffeeTexture"></a-cylinder>
+            <!-- Handle -->
+            <a-torus radius="0.04" radius-tubular="0.01" arc="180" rotation="0 0 -90" position="0.08 0 0"
+                src="#cupTexture" color="#F5F5DC"></a-torus>
+        </a-entity>
+
+        <!-- Realistic Cup 2 (In front of Chair 2) -->
+        <a-entity position="0.3 0.88 -0.7" rotation="0 180 0" shadow="cast: true">
+            <!-- Main Body (Outer): open-ended so the top is open and coffee is visible -->
+            <a-cylinder radius="0.08" height="0.15" src="#cupTexture" color="#F5F5DC"
+                material="roughness: 0.2; metalness: 0.05" open-ended="true"></a-cylinder>
+            <!-- Cup Base (Bottom cap) -->
+            <a-cylinder radius="0.08" height="0.005" position="0 -0.075 0" color="#F5F5DC"></a-cylinder>
+            <!-- Interior White Walls -->
+            <a-cylinder radius="0.074" height="0.14" position="0 0.005 0" color="#FAFAFA"
+                open-ended="true"></a-cylinder>
+            <!-- Coffee Liquid Surface - visible disc near the rim -->
+            <a-cylinder radius="0.072" height="0.004" position="0 0.06 0" src="#coffeeTexture"></a-cylinder>
+            <!-- Handle -->
+            <a-torus radius="0.04" radius-tubular="0.01" arc="180" rotation="0 0 -90" position="0.08 0 0"
+                color="#F5F5DC"></a-torus>
+        </a-entity>
+
+        <!-- Realistic Water Bottle (Refined) -->
+        <a-entity position="0 0.75 -0.4" shadow="cast: true">
+            <!-- Bottle Body (Transparent Plastic) - Increased Height -->
+            <a-cylinder radius="0.06" height="0.45" material="color: #ffffff; opacity: 0.3; transparent: true; roughness: 0.1; metalness: 0.1" open-ended="false"></a-cylinder>
+            
+            <!-- Water inside - Increased Height -->
+            <a-cylinder radius="0.058" height="0.35" position="0 -0.045 0" material="color: #ADD8E6; opacity: 0.6; transparent: true; roughness: 0"></a-cylinder>
+            
+            <!-- Bottle Neck - Adjusted Position -->
+            <a-cylinder radius="0.03" height="0.05" position="0 0.25 0" material="color: #ffffff; opacity: 0.3; transparent: true"></a-cylinder>
+            
+            <!-- Bottle Cap - Adjusted Position -->
+            <a-cylinder radius="0.032" height="0.02" position="0 0.275 0" color="#0077be" material="metalness: 0.5; roughness: 0.5"></a-cylinder>
+
+            <!-- Partial Label (Band around the middle) - Adjusted Position -->
+            <a-cylinder radius="0.061" height="0.12" position="0 0.05 0" src="#waterLogo" material="side: double; transparent: true" open-ended="true"></a-cylinder>
+        </a-entity>
+
+    </a-scene>
+</body>
+
+</html>

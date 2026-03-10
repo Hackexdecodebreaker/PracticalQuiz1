@@ -1,0 +1,11 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Project specific
+node_modules/
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
