@@ -43,20 +43,26 @@
         async function startExperience() {
             const overlay = document.getElementById('overlay');
             overlay.classList.add('hidden');
-
+            
             // Direct THREE.js AudioContext resumption
             const context = THREE.AudioContext.getContext();
             if (context.state === 'suspended') {
                 await context.resume();
             }
 
-            // Play all sound entities
-            const sounds = document.querySelectorAll('a-sound');
-            sounds.forEach(sound => {
-                if (sound.components && sound.components.sound) {
-                    sound.components.sound.playSound();
+            // Play birds first
+            const birds = document.querySelector('a-sound[src="#birdsAudio"]');
+            if (birds && birds.components && birds.components.sound) {
+                birds.components.sound.playSound();
+            }
+
+            // Play piano with a slight 800ms delay to ensure birds are heard first
+            setTimeout(() => {
+                const piano = document.querySelector('a-sound[src="#pianoAudio"]');
+                if (piano && piano.components && piano.components.sound) {
+                    piano.components.sound.playSound();
                 }
-            });
+            }, 800);
         }
     </script>
 </head>
