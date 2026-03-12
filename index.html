@@ -39,6 +39,7 @@
         }
     </style>
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-environment-component@1.3.3/dist/aframe-environment-component.min.js"></script>
     <script>
         async function startExperience() {
             const overlay = document.getElementById('overlay');
@@ -58,6 +59,61 @@
                 }
             });
         }
+
+        // Day/Night Cycle Component
+        AFRAME.registerComponent('day-night-cycle', {
+            schema: {
+                speed: { type: 'number', default: 0.05 }, // Speed factor
+                dayDuration: { type: 'number', default: 60 } // Total cycle time in seconds
+            },
+            init: function () {
+                this.time = 0;
+                this.sunPos = { x: 0, y: 1, z: -1 };
+                this.isNight = false;
+            },
+            tick: function (t, dt) {
+                this.time += dt / 1000 * this.data.speed;
+                const angle = (this.time % this.data.dayDuration) / this.data.dayDuration * Math.PI * 2;
+                
+                const sunY = Math.sin(angle);
+                const sunZ = Math.cos(angle);
+                
+                this.el.setAttribute('environment', {
+                    lightPosition: { x: 0, y: sunY, z: sunZ },
+                    play吉: true // Trick to force update if needed, though environment usually handles lightPos well
+                });
+
+                // Detect night transition
+                if (sunY < -0.1 && !this.isNight) {
+                    this.isNight = true;
+                    this.toggleNightEffects(true);
+                } else if (sunY >= -0.1 && this.isNight) {
+                    this.isNight = false;
+                    this.toggleNightEffects(false);
+                }
+            },
+            toggleNightEffects: function (night) {
+                const fireflies = document.querySelectorAll('.firefly');
+                fireflies.forEach(f => f.setAttribute('visible', night));
+                
+                const streetLights = document.querySelectorAll('.street-light');
+                streetLights.forEach(l => l.setAttribute('visible', night));
+            }
+        });
+
+        // Firefly Behavior Component
+        AFRAME.registerComponent('firefly-wiggle', {
+            init: function () {
+                this.origin = this.el.object3D.position.clone();
+                this.seed = Math.random() * 100;
+            },
+            tick: function (t) {
+                const x = Math.sin(t / 1000 + this.seed) * 0.5;
+                const y = Math.cos(t / 1500 + this.seed) * 0.3;
+                const z = Math.sin(t / 2000 + this.seed) * 0.5;
+                this.el.object3D.position.set(this.origin.x + x, this.origin.y + y, this.origin.z + z);
+            }
+        });
     </script>
 </head>
 
@@ -83,15 +139,22 @@
             <audio id="pianoAudio" src="sounds/smooth-piano.mp3" preload="auto"></audio>
         </a-assets>
 
-        <!-- Environment -->
-        <a-sky src="#skyTexture" rotation="0 -90 0"></a-sky>
+        <!-- Environment and Day/Night Cycle -->
+        <a-entity id="environment" 
+                  environment="preset: forest; dressingAmount: 50; ground: flat; groundColor: #1a4d1a; groundColor2: #143d14; shadow: true"
+                  day-night-cycle="speed: 0.1"></a-entity>
 
-        <!-- Realistic Ground -->
-        <a-plane position="0 0 0" rotation="-90 0 0" width="100" height="100" src="#groundTexture" repeat="20 20"
-            material="roughness: 0.8; metalness: 0.2" shadow="receive: true"></a-plane>
+        <!-- Firefly System -->
+        <a-entity id="fireflies">
+            <a-sphere class="firefly" position="2 1.5 -3" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="-3 1.2 -5" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="4 1.8 -2" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="-1 2 -8" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="5 1.1 -6" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
+        </a-entity>
 
         <!-- Camera & Lighting -->
-        <a-entity id="rig" position="0 0 4">
+        <a-entity id="rig" position="0 0 1.5">
             <a-camera id="camera" wasd-controls="acceleration: 20" look-controls></a-camera>
         </a-entity>
 
