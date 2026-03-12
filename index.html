@@ -179,14 +179,14 @@
 
         <!-- Environment -->
         <a-entity id="environment" 
-                  environment="preset: forest; dressingAmount: 50; ground: none; shadow: true"
+                  environment="preset: forest; dressingAmount: 50; ground: none; shadow: true; lightPosition: 0 1 -1; fog: 0.7"
                   day-night-cycle="speed: 0.05"></a-entity>
 
         <!-- Ground Planes -->
         <!-- Immediate Ground (ground.png) -->
-        <a-plane position="0 0.01 0" rotation="-90 0 0" width="30" height="30" src="#groundTexture" repeat="5 5"></a-plane>
+        <a-plane position="0 0.01 0" rotation="-90 0 0" width="30" height="30" src="#groundTexture" repeat="5 5" material="roughness: 1; metalness: 0"></a-plane>
         <!-- Distant Grassy Ground (part of outside ground.png) -->
-        <a-plane position="0 0 0" rotation="-90 0 0" width="400" height="400" src="#outsideGroundTexture" repeat="40 40"></a-plane>
+        <a-plane position="0 0 0" rotation="-90 0 0" width="400" height="400" src="#outsideGroundTexture" repeat="40 40" material="roughness: 1; metalness: 0"></a-plane>
 
         <!-- Firefly System -->
         <a-entity id="fireflies">
@@ -205,8 +205,8 @@
             <a-camera id="camera" wasd-controls="acceleration: 20" look-controls></a-camera>
         </a-entity>
 
-        <a-entity light="type: ambient; color: #BBB; intensity: 0.7"></a-entity>
-        <a-entity light="type: directional; color: #FFF; intensity: 0.6; castShadow: true"
+        <a-entity light="type: ambient; color: #BBB; intensity: 0.4"></a-entity>
+        <a-entity light="type: directional; color: #FFF; intensity: 0.4; castShadow: true"
             position="-0.5 1 1"></a-entity>
 
         <!-- Main House Structure -->
