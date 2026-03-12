@@ -63,15 +63,22 @@
         // Day/Night Cycle Component
         AFRAME.registerComponent('day-night-cycle', {
             schema: {
-                speed: { type: 'number', default: 0.05 }, // Speed factor
-                dayDuration: { type: 'number', default: 60 } // Total cycle time in seconds
+                speed: { type: 'number', default: 0.1 }, // Slowed down auto-cycle
+                dayDuration: { type: 'number', default: 60 }
             },
             init: function () {
                 this.time = 0;
-                this.sunPos = { x: 0, y: 1, z: -1 };
                 this.isNight = false;
+                this.manualMode = false;
+            },
+            toggleCycle: function () {
+                this.manualMode = true;
+                this.isNight = !this.isNight;
+                this.updateLighting();
             },
             tick: function (t, dt) {
+                if (this.manualMode) return;
+                
                 this.time += dt / 1000 * this.data.speed;
                 const angle = (this.time % this.data.dayDuration) / this.data.dayDuration * Math.PI * 2;
                 
@@ -79,11 +86,9 @@
                 const sunZ = Math.cos(angle);
                 
                 this.el.setAttribute('environment', {
-                    lightPosition: { x: 0, y: sunY, z: sunZ },
-                    play吉: true // Trick to force update if needed, though environment usually handles lightPos well
+                    lightPosition: { x: 0, y: sunY, z: sunZ }
                 });
 
-                // Detect night transition
                 if (sunY < -0.1 && !this.isNight) {
                     this.isNight = true;
                     this.toggleNightEffects(true);
@@ -91,6 +96,14 @@
                     this.isNight = false;
                     this.toggleNightEffects(false);
                 }
+            },
+            updateLighting: function () {
+                const sunY = this.isNight ? -1 : 1;
+                const sunZ = this.isNight ? 0.5 : -1;
+                this.el.setAttribute('environment', {
+                    lightPosition: { x: 0, y: sunY, z: sunZ }
+                });
+                this.toggleNightEffects(this.isNight);
             },
             toggleNightEffects: function (night) {
                 const fireflies = document.querySelectorAll('.firefly');
@@ -114,6 +127,17 @@
                 this.el.object3D.position.set(this.origin.x + x, this.origin.y + y, this.origin.z + z);
             }
         });
+
+        // Toggle Script
+        window.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('toggle-day-night');
+            btn.addEventListener('click', () => {
+                const env = document.getElementById('environment');
+                if (env && env.components['day-night-cycle']) {
+                    env.components['day-night-cycle'].toggleCycle();
+                }
+            });
+        });
     </script>
 </head>
 
@@ -133,16 +157,30 @@
             <img id="cupTexture" src="images/cup-pattern.png">
             <img id="coffeeTexture" src="images/coffe liquid.png">
             <img id="groundTexture" src="images/ground.png">
+            <img id="outsideGroundTexture" src="images/part of outside ground.png">
+            <img id="houseWallpaper" src="images/house wallpaper.png">
+            <img id="outsideHouseWall" src="images/outside house wall.png">
             <img id="skyTexture" src="images/sky.jpg">
             <!-- Audio Assets -->
             <audio id="birdsAudio" src="sounds/bird-sound.mp3" preload="auto"></audio>
             <audio id="pianoAudio" src="sounds/smooth-piano.mp3" preload="auto"></audio>
         </a-assets>
 
-        <!-- Environment and Day/Night Cycle -->
+        <!-- UI Elements: Day/Night Toggle -->
+        <div id="ui-overlay" style="position: fixed; top: 20px; right: 20px; z-index: 10000;">
+            <button id="toggle-day-night" style="padding: 10px 20px; font-size: 16px; background: #333; color: white; border: 2px solid #555; border-radius: 5px; cursor: pointer;">Toggle Day/Night</button>
+        </div>
+
+        <!-- Environment -->
         <a-entity id="environment" 
-                  environment="preset: forest; dressingAmount: 50; ground: flat; groundColor: #1a4d1a; groundColor2: #143d14; shadow: true"
-                  day-night-cycle="speed: 0.5"></a-entity>
+                  environment="preset: forest; dressingAmount: 50; ground: none; shadow: true"
+                  day-night-cycle="speed: 0.05"></a-entity>
+
+        <!-- Ground Planes -->
+        <!-- Immediate Ground (ground.png) -->
+        <a-plane position="0 0.01 0" rotation="-90 0 0" width="30" height="30" src="#groundTexture" repeat="5 5"></a-plane>
+        <!-- Distant Grassy Ground (part of outside ground.png) -->
+        <a-plane position="0 -0.05 0" rotation="-90 0 0" width="200" height="200" src="#outsideGroundTexture" repeat="20 20"></a-plane>
 
         <!-- Firefly System -->
         <a-entity id="fireflies">
@@ -171,17 +209,37 @@
             <a-plane position="0 0.01 0" rotation="-90 0 0" width="10" height="10" color="#F5F5DC" material="roughness: 0.6"></a-plane>
             
             <!-- Walls -->
+            <!-- Front Wall -->
             <a-entity position="0 1.5 5">
-                <a-box position="-2 0 0" width="6" height="3" depth="0.2" color="#FFFFFF"></a-box>
-                <a-box position="3.5 0 0" width="3" height="3" depth="0.2" color="#FFFFFF"></a-box>
-                <a-box position="1.5 1 0" width="1" height="1" depth="0.2" color="#FFFFFF"></a-box>
-                <a-box position="1.5 -1 0" width="1" height="1" depth="0.2" color="#FFFFFF"></a-box>
+                <!-- Base Structure (Bricks outside) -->
+                <a-box position="-2 0 0" width="6" height="3" depth="0.2" src="#outsideHouseWall" repeat="3 1.5"></a-box>
+                <a-box position="3.5 0 0" width="3" height="3" depth="0.2" src="#outsideHouseWall" repeat="1.5 1.5"></a-box>
+                <a-box position="1.5 1 0" width="1" height="1" depth="0.2" src="#outsideHouseWall" repeat="0.5 0.5"></a-box>
+                <a-box position="1.5 -1 0" width="1" height="1" depth="0.2" src="#outsideHouseWall" repeat="0.5 0.5"></a-box>
+                <!-- Interior Wallpaper (using a slight offset to prevent z-fighting) -->
+                <a-plane position="-2 0 -0.11" width="6" height="3" src="#houseWallpaper" repeat="3 1.5" rotation="0 180 0"></a-plane>
+                <a-plane position="3.5 0 -0.11" width="3" height="3" src="#houseWallpaper" repeat="1.5 1.5" rotation="0 180 0"></a-plane>
+                <a-plane position="1.5 1 -0.11" width="1" height="1" src="#houseWallpaper" repeat="0.5 0.5" rotation="0 180 0"></a-plane>
+                <a-plane position="1.5 -1 -0.11" width="1" height="1" src="#houseWallpaper" repeat="0.5 0.5" rotation="0 180 0"></a-plane>
+                <!-- Window Glass -->
                 <a-plane position="1.5 0 0" width="1" height="1" material="color: #ADD8E6; opacity: 0.3; transparent: true; side: double"></a-plane>
             </a-entity>
 
-            <a-box position="0 1.5 -5" width="10" height="3" depth="0.2" color="#FFFFFF"></a-box>
-            <a-box position="-5 1.5 0" rotation="0 90 0" width="10" height="3" depth="0.2" color="#FFFFFF"></a-box>
-            <a-box position="5 1.5 0" rotation="0 90 0" width="10" height="3" depth="0.2" color="#FFFFFF"></a-box>
+            <!-- Back Wall -->
+            <a-entity position="0 1.5 -5">
+                <a-box width="10" height="3" depth="0.2" src="#outsideHouseWall" repeat="5 1.5"></a-box>
+                <a-plane position="0 0 0.11" width="10" height="3" src="#houseWallpaper" repeat="5 1.5"></a-plane>
+            </a-entity>
+            <!-- Left Wall -->
+            <a-entity position="-5 1.5 0" rotation="0 90 0">
+                <a-box width="10" height="3" depth="0.2" src="#outsideHouseWall" repeat="5 1.5"></a-box>
+                <a-plane position="0 0 0.11" width="10" height="3" src="#houseWallpaper" repeat="5 1.5"></a-plane>
+            </a-entity>
+            <!-- Right Wall -->
+            <a-entity position="5 1.5 0" rotation="0 90 0">
+                <a-box width="10" height="3" depth="0.2" src="#outsideHouseWall" repeat="5 1.5" rotation="0 180 0"></a-box>
+                <a-plane position="0 0 -0.11" width="10" height="3" src="#houseWallpaper" repeat="5 1.5" rotation="0 180 0"></a-plane>
+            </a-entity>
             <a-plane position="0 3 0" rotation="90 0 0" width="10" height="10" color="#FFFFFF" material="side: double"></a-plane>
 
             <!-- Decorative Ceiling Fan -->
