@@ -111,6 +111,16 @@
                 
                 const streetLights = document.querySelectorAll('.street-light');
                 streetLights.forEach(l => l.setAttribute('visible', night));
+
+                // Dim scene lights at night
+                const ambient = document.getElementById('ambientLight');
+                const directional = document.getElementById('directionalLight');
+                if (ambient) ambient.setAttribute('light', 'intensity', night ? 0.05 : 0.4);
+                if (directional) directional.setAttribute('light', 'intensity', night ? 0.05 : 0.4);
+
+                // Switch Sky
+                const sky = document.getElementById('mainSky');
+                if (sky) sky.setAttribute('src', night ? '#nightSkyTexture' : '#skyTexture');
             }
         });
 
@@ -162,11 +172,12 @@
             <img id="outsideHouseWall" src="images/outside house wall.png">
             <img id="roomGround" src="images/room-ground.jpg">
             <img id="ceilingTexture" src="images/ceiling.jpg">
+            <img id="skyTexture" src="images/sky.jpg">
+            <img id="nightSkyTexture" src="images/night sky.jpg">
             <img id="napkinTexture" src="images/napkin.png">
             <img id="portrait1" src="images/portrait1.png">
             <img id="portrait2" src="images/portrait2.jpg">
             <img id="portrait3" src="images/portrait3.jpg">
-            <img id="skyTexture" src="images/sky.jpg">
             <!-- Audio Assets -->
             <audio id="birdsAudio" src="sounds/bird-sound.mp3" preload="auto"></audio>
             <audio id="pianoAudio" src="sounds/smooth-piano.mp3" preload="auto"></audio>
@@ -177,9 +188,11 @@
             <button id="toggle-day-night" style="padding: 10px 20px; font-size: 16px; background: #333; color: white; border: 2px solid #555; border-radius: 5px; cursor: pointer;">Toggle Day/Night</button>
         </div>
 
+        <a-sky id="mainSky" src="#skyTexture" radius="500"></a-sky>
+
         <!-- Environment -->
         <a-entity id="environment" 
-                  environment="preset: forest; dressingAmount: 50; ground: none; shadow: true; lightPosition: 0 1 -1; fog: 0.7"
+                  environment="preset: forest; dressingAmount: 50; ground: none; shadow: true; skyType: none; lightPosition: 0 1 -1; fog: 0.7"
                   day-night-cycle="speed: 0.05"></a-entity>
 
         <!-- Ground Planes -->
@@ -205,8 +218,8 @@
             <a-camera id="camera" wasd-controls="acceleration: 20" look-controls></a-camera>
         </a-entity>
 
-        <a-entity light="type: ambient; color: #BBB; intensity: 0.4"></a-entity>
-        <a-entity light="type: directional; color: #FFF; intensity: 0.4; castShadow: true"
+        <a-entity id="ambientLight" light="type: ambient; color: #BBB; intensity: 0.4"></a-entity>
+        <a-entity id="directionalLight" light="type: directional; color: #FFF; intensity: 0.4; castShadow: true"
             position="-0.5 1 1"></a-entity>
 
         <!-- Main House Structure -->
