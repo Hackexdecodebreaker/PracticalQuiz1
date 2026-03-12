@@ -161,6 +161,7 @@
             <img id="houseWallpaper" src="images/house wallpaper.png">
             <img id="outsideHouseWall" src="images/outside house wall.png">
             <img id="roomGround" src="images/room-ground.jpg">
+            <img id="ceilingTexture" src="images/ceiling.jpg">
             <img id="napkinTexture" src="images/napkin.png">
             <img id="portrait1" src="images/portrait1.png">
             <img id="portrait2" src="images/portrait2.jpg">
@@ -283,7 +284,7 @@
                     <a-plane width="1.1" height="1.1" position="0 0 0.03" src="#portrait3"></a-plane>
                 </a-entity>
             </a-entity>
-            <a-plane position="0 3 0" rotation="90 0 0" width="10" height="10" color="#FFFFFF" material="side: double"></a-plane>
+            <a-plane position="0 3 0" rotation="90 0 0" width="10" height="10" src="#ceilingTexture" repeat="4 4" material="side: double"></a-plane>
 
             <!-- Decorative Ceiling Fan -->
             <a-entity position="0 2.8 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 2000; easing: linear">
