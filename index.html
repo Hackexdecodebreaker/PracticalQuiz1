@@ -112,15 +112,21 @@
                 const streetLights = document.querySelectorAll('.street-light');
                 streetLights.forEach(l => l.setAttribute('visible', night));
 
-                // Dim scene lights at night
+                // Dim scene lights at night (Extreme Darkness)
                 const ambient = document.getElementById('ambientLight');
                 const directional = document.getElementById('directionalLight');
-                if (ambient) ambient.setAttribute('light', 'intensity', night ? 0.05 : 0.4);
-                if (directional) directional.setAttribute('light', 'intensity', night ? 0.05 : 0.4);
+                if (ambient) ambient.setAttribute('light', 'intensity', night ? 0.0 : 0.4);
+                if (directional) directional.setAttribute('light', 'intensity', night ? 0.0 : 0.4);
 
                 // Switch Sky
                 const sky = document.getElementById('mainSky');
                 if (sky) sky.setAttribute('src', night ? '#nightSkyTexture' : '#skyTexture');
+
+                // Update Environment for darkness
+                this.el.setAttribute('environment', {
+                    fog: night ? 0.9 : 0.7,
+                    dressingAmount: night ? 30 : 50 // Slightly less dressing at night for performance/style
+                });
             }
         });
 
@@ -203,14 +209,14 @@
 
         <!-- Firefly System -->
         <a-entity id="fireflies">
-            <a-sphere class="firefly" position="2 1.5 -3" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
-            <a-sphere class="firefly" position="-3 1.2 -5" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
-            <a-sphere class="firefly" position="4 1.8 -2" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
-            <a-sphere class="firefly" position="-1 2 -8" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
-            <a-sphere class="firefly" position="5 1.1 -6" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
-            <a-sphere class="firefly" position="-4 1.5 3" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
-            <a-sphere class="firefly" position="3 1.2 5" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
-            <a-sphere class="firefly" position="6 2 -2" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 2" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="2 1.5 -3" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 10" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="-3 1.2 -5" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 10" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="4 1.8 -2" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 10" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="-1 2 -8" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 10" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="5 1.1 -6" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 10" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="-4 1.5 3" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 10" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="3 1.2 5" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 10" firefly-wiggle visible="false"></a-sphere>
+            <a-sphere class="firefly" position="6 2 -2" radius="0.02" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 10" firefly-wiggle visible="false"></a-sphere>
         </a-entity>
 
         <!-- Camera & Lighting -->
@@ -426,15 +432,15 @@
             <!-- Light 1 near main house -->
             <a-entity position="8 0 8">
                 <a-cylinder radius="0.05" height="4" color="#333"></a-cylinder>
-                <a-sphere class="street-light" position="0 4 0" radius="0.2" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 3" visible="false">
-                    <a-light type="point" color="#ffff99" intensity="0.8" distance="15"></a-light>
+                <a-sphere class="street-light" position="0 4 0" radius="0.2" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 5" visible="false">
+                    <a-light type="point" color="#ffff99" intensity="2" distance="20"></a-light>
                 </a-sphere>
             </a-entity>
             <!-- Light 2 -->
             <a-entity position="-8 0 12">
                 <a-cylinder radius="0.05" height="4" color="#333"></a-cylinder>
-                <a-sphere class="street-light" position="0 4 0" radius="0.2" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 3" visible="false">
-                    <a-light type="point" color="#ffff99" intensity="0.8" distance="15"></a-light>
+                <a-sphere class="street-light" position="0 4 0" radius="0.2" material="color: #ffff99; emissive: #ffff99; emissiveIntensity: 5" visible="false">
+                    <a-light type="point" color="#ffff99" intensity="2" distance="20"></a-light>
                 </a-sphere>
             </a-entity>
         </a-entity>
