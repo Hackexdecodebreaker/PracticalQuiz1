@@ -160,6 +160,8 @@
             <img id="outsideGroundTexture" src="images/part of outside ground.png">
             <img id="houseWallpaper" src="images/house wallpaper.png">
             <img id="outsideHouseWall" src="images/outside house wall.png">
+            <img id="roomGround" src="images/room-ground.jpg">
+            <img id="napkinTexture" src="images/napkin.png">
             <img id="portrait1" src="images/portrait1.png">
             <img id="portrait2" src="images/portrait2.jpg">
             <img id="portrait3" src="images/portrait3.jpg">
@@ -209,7 +211,7 @@
         <!-- Main House Structure -->
         <a-entity id="house" position="0 0 0">
             <!-- Floor (Inside) - Slightly raised to avoid z-fighting with ground.png -->
-            <a-plane position="0 0.1 0" rotation="-90 0 0" width="10" height="10" color="#F5F5DC" material="roughness: 0.6"></a-plane>
+            <a-plane position="0 0.1 0" rotation="-90 0 0" width="10" height="10" src="#roomGround" repeat="4 4" material="roughness: 0.8"></a-plane>
             
             <!-- Walls -->
             <!-- Front Wall with Doorway -->
@@ -224,14 +226,17 @@
                 <a-plane position="3.5 0 -0.11" width="3" height="3" src="#houseWallpaper" repeat="1.5 1.5" rotation="0 180 0"></a-plane>
                 <a-plane position="0 1.1 -0.11" width="4" height="0.8" src="#houseWallpaper" repeat="2 0.4" rotation="0 180 0"></a-plane>
 
-                <!-- The Door -->
-                <a-entity position="-1 0 0">
-                    <!-- Door Frame -->
-                    <a-box position="0 0 0" width="2.2" height="2.2" depth="0.3" src="#tableTexture" color="#8B4513"></a-box>
+                <!-- The Door (Centered and realigned) -->
+                <a-entity position="0 0 0">
+                    <!-- Napkin -->
+                <a-plane position="0.3 0.01 0.3" rotation="-90 0 0" width="0.4" height="0.4" src="#napkinTexture" transparent="true"></a-plane>
+                
+                <!-- Milk Carton -->
+                    <a-box position="0 -0.4 0" width="1.4" height="2.2" depth="0.25" src="#tableTexture" color="#8B4513"></a-box>
                     <!-- Actual Door -->
-                    <a-box position="0 -0.1 0.05" width="2" height="2" depth="0.1" src="#tableTexture" color="#A0522D">
+                    <a-box position="0 -0.4 0.05" width="1.2" height="2.1" depth="0.1" src="#tableTexture" color="#A0522D">
                         <!-- Handle -->
-                        <a-sphere position="0.8 0 0.1" radius="0.05" color="#FFD700" material="metalness: 1; roughness: 0.1"></a-sphere>
+                        <a-sphere position="0.45 0 0.1" radius="0.04" color="#FFD700" material="metalness: 1; roughness: 0.1"></a-sphere>
                     </a-box>
                 </a-entity>
 
